@@ -1,4 +1,3 @@
-/* ========== RESET & BASE ========== */
 * {
   margin: 0;
   padding: 0;
@@ -22,7 +21,7 @@ a {
   color: inherit;
 }
 
-/* ========== HEADER ========== */
+/* HEADER */
 .header {
   background: #02A28F;
   padding: 1.5rem 0;
@@ -37,7 +36,7 @@ a {
   padding-left: 5rem;
 }
 
-/* ========== LAYOUT GERAL ========== */
+/* LAYOUT GERAL */
 body > div {
   max-width: 1200px;
   margin: 2rem auto;
@@ -49,20 +48,20 @@ body > div {
 }
 
 /* coluna principal */
-.principal {
+main {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
 /* coluna direita (sidebar) */
-body > div > div:last-of-type {
+aside {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-/* ========== BANNER PRINCIPAL ========== */
+/* BANNER PRINCIPAL */
 .container_banner {
   position: relative;
   border-radius: 0.75rem;
@@ -115,7 +114,7 @@ body > div > div:last-of-type {
   margin-top: 0;
 }
 
-/* ========== POSTS MAIS RECENTES ========== */
+/* POSTS MAIS RECENTES */
 .mais_recentes {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -144,7 +143,6 @@ body > div > div:last-of-type {
   text-decoration: underline;
 }
 
-/* card */
 .card_post {
   display: flex;
   flex-direction: column;
@@ -187,7 +185,7 @@ body > div > div:last-of-type {
 
 .card_post p {
   font-size: 0.9rem;
-  color: #616161;
+  color: #000000;
 }
 
 .card_post p:last-of-type {
@@ -195,7 +193,7 @@ body > div > div:last-of-type {
   color: #616161;
 }
 
-/* ========== POSTS POPULARES ========== */
+/* POSTS POPULARES */
 .container_populares {
   display: flex;
   flex-direction: column;
@@ -238,7 +236,7 @@ body > div > div:last-of-type {
   color: #616161;
 }
 
-/* ========== CATEGORIAS ========== */
+/* CATEGORIAS */
 section ul {
   list-style: none;
   padding: 1rem;
@@ -265,7 +263,6 @@ section ul li::before {
   font-weight: bold;
 }
 
-/* título categorias */
 .categorias_titulo {
   background: #02A28F;
   color: #fff;
@@ -276,7 +273,7 @@ section ul li::before {
   margin-bottom: 0.75rem;
 }
 
-/* ========== FOOTER ========== */
+/* FOOTER */
 .footer {
   background: #02A28F;
   padding: 1rem;
@@ -289,25 +286,108 @@ section ul li::before {
   font-weight: 700;
 }
 
-/* ========== RESPONSIVIDADE ========== */
+/* RESPONSIVIDADE */
 
-/* Mobile até 600px */
+/* MOBILE — 320px a 435px */
+@media (min-width: 320px) and (max-width: 454px){
+.container_banner h2:first-of-type {
+    bottom: 6.6rem;           
+    left: 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 454px) and (max-width: 600px){
+.container_banner h2:first-of-type {
+    bottom: 5rem;           
+    left: 1rem;
+    font-size: 0.95rem;
+  }
+}
+
 @media (max-width: 600px) {
   body > div {
+    display: grid;
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 0 1rem;
+    margin: 1rem auto;
+    max-width: 100%;
+  }
+
+  main, aside { width: 100%; }
+
+  .header h1 {
+    padding-left: 0;
+    text-align: center;
+    font-size: 1.5rem;
   }
 
   .container_banner img {
-    height: 16rem;
+    width: 100%;
+    height: 18rem;           
+    object-fit: cover;
+  }
+
+  .container_banner h1 {
+    bottom: 3rem;          
+    left: 1rem;
+    font-size: 1.6rem;
+    max-width: 24ch;          
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .container_banner h2:last-of-type {
+    bottom: 1rem;             
+    left: 1rem;
+    font-size: 0.95rem;
   }
 
   .mais_recentes {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr;   
+    gap: 1rem;
+  }
+
+  .mais_recentes_titulo h1 {
+    font-size: 1rem;
+  }
+
+  .card_post {
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .container_populares,
+  .container_populares + section {
+    width: 100%;
+    margin: 0;
+  }
+
+  .container_populares_titulo,
+  .categorias_titulo {
+    text-align: center;
+  }
+
+  .post_popular {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .post_popular img {
+    width: 88px;
+    height: 56px;
+    object-fit: cover;
+  }
+
+  section ul {
+    padding: 0.75rem 1rem;
   }
 }
 
 /* Tablet até 1024px */
-@media (max-width: 1024px) {
+@media (min-width: 899px) and (max-width: 1024px) {
   body > div {
     grid-template-columns: 2fr 1fr;
   }
@@ -321,6 +401,38 @@ section ul li::before {
   }
 }
 
+@media (min-width: 601px) and (max-width: 899px) {
+  body > div {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1.5rem;
+  }
+
+  aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 0 1rem;
+  }
+
+  aside .post_popular {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    border-radius: 8px;
+    padding: 0.8rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  aside .post_popular img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+}
+
 /* Ultrawide acima de 1440px */
 @media (min-width: 1440px) {
   body > div {
@@ -330,4 +442,12 @@ section ul li::before {
   .container_banner img {
     height: 26rem;
   }
+
+  .header h1 {
+    max-width: 85rem;
+    margin: 0 auto;
+    padding-left: 1.25rem; 
+  }
 }
+
+
